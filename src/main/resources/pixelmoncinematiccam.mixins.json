@@ -1,0 +1,15 @@
+{
+  "_comment": "Mixin config for the Cinematic Battle Camera Engine (see src/main/java/com/example/pixelmoncinematiccam/mixin/). VERIFICATION SCOPE: this project's build.gradle does not wire up the Mixin annotation processor — confirmed empirically by compiling a throwaway @Inject targeting a deliberately nonexistent method name with zero errors, and by 'gradlew tasks --all' showing no mixin-related task at all. That means a passing './gradlew compileJava' only proves these files are syntactically valid Java; it does NOT prove any @Inject/@Shadow target actually exists on its real Pixelmon target class with a matching signature. Every target in the three mixin classes was checked by hand against the full decompiled Pixelmon/vanilla source (not guessed), documented per-class, but real verification only happens when Mixin's runtime transformer applies these classes during an actual game launch (./gradlew runClient). The 'refmap' key intentionally omitted below: it would point at a file (pixelmoncinematiccam.refmap.json) that no build step in this project currently generates, and modern NeoForge mods compiled against unified official Mojang mappings (dev and production use the same names) generally don't need refmap-based remapping at all. If a real launch shows Mixin can't resolve a target without one, that's the first thing to add back — along with the Gradle-side annotation-processor wiring needed to actually generate it.",
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.pixelmoncinematiccam.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ClientBattleManagerMixin",
+    "CameraEntityMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

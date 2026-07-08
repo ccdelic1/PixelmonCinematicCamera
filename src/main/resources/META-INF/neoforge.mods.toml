@@ -1,0 +1,45 @@
+# NeoForge mod metadata for Pixelmon: Cinematic Camera.
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="pixelmoncinematiccam"
+version="9.3.16.x.1"
+displayName="Pixelmon: Cinematic Camera"
+authors="CCDelic"
+description='''
+Replaces Pixelmon's player-controlled battle camera with an automated cinematic battle camera engine: idle orbits and shot cuts, over-the-shoulder command framing, attack sweeps, impact shake, and HUD-aware subject framing.
+'''
+
+[[dependencies.pixelmoncinematiccam]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.172,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pixelmoncinematiccam]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+# Load after Pixelmon so this mod can safely read Pixelmon APIs and apply mixins to it.
+[[dependencies.pixelmoncinematiccam]]
+modId="pixelmon"
+type="required"
+versionRange="[9.0,)"
+ordering="AFTER"
+side="BOTH"
+
+# Registers src/main/resources/pixelmoncinematiccam.mixins.json — real (non-pseudocode) mixins
+# targeting Pixelmon's ClientBattleManager/CameraEntity/UpdateTurnPacket classes for the cinematic
+# camera engine's integration hooks (see /Blueprint and src/main/java/com/example/pixelmoncinematiccam/mixin/).
+# Requires the pixelmon dependency above to have "AFTER" ordering (already set) so mixin
+# application happens once Pixelmon's classes are on the classpath. See
+# pixelmoncinematiccam.mixins.json's own _comment for this project's Mixin verification-scope caveat —
+# these mixins compile, but have not been confirmed to actually apply via a real game launch.
+[[mixins]]
+config="pixelmoncinematiccam.mixins.json"
